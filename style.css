@@ -1,0 +1,143 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+.search-box button {
+    padding: 12px;
+    background: orange;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.weather-card {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+}
+
+.forecast {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.forecast-card {
+    background: rgba(255,255,255,0.2);
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.forecast-card:hover {
+    transform: scale(1.1);
+}
+
+.weather-icon {
+    font-size: 50px;
+    animation: float 3s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+.hidden {
+    display: none;
+}
+
+#weatherAnimation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.rain {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: white;
+    animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(100vh); }
+}
+.snow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    from { transform: translateY(-50px); }
+    to { transform: translateY(100vh); }
+}
+
+.cloud {
+    position: absolute;
+    font-size: 60px;
+    animation: moveClouds linear infinite;
+}
+
+@keyframes moveClouds {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(110vw); }
+}
+
+.sun {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    font-size: 80px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}

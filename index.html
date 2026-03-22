@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Weather App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="weatherAnimation"></div>
+
+<div class="container">
+    <h1>🌤 Weather Dashboard</h1>
+
+    <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city">
+        <button onclick="searchWeather()">Search</button>
+    </div>
+
+    <div class="favorites">
+        <button onclick="saveFavorite()">⭐ Save Favorite</button>
+        <select id="favoritesList" onchange="loadFavorite()">
+            <option value="">Select Favorite</option>
+        </select>
+    </div>
+
+    <div id="loading" class="hidden">Loading...</div>
+    <div id="error" class="hidden"></div>
+
+    <div id="weather" class="weather-card hidden">
+        <h2 id="cityName"></h2>
+        <p id="temp"></p>
+        <p id="condition"></p>
+        <p id="humidity"></p>
+        <p id="wind"></p>
+    </div>
+
+    <h2>5-Day Forecast</h2>
+    <div id="forecast" class="forecast"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
